@@ -1,0 +1,22 @@
+# Checklist Pengumpulan Tugas
+
+- [ ] Source code backend microservices tersedia.
+- [ ] Source code mobile app tersedia.
+- [ ] API Gateway berjalan.
+- [ ] Auth Service berjalan.
+- [ ] Health Service berjalan.
+- [ ] Notification Service berjalan.
+- [ ] RabbitMQ berjalan.
+- [ ] PostgreSQL berjalan.
+- [ ] Docker Compose berjalan.
+- [ ] Unit test tersedia.
+- [ ] Integration test tersedia.
+- [ ] API automation tersedia.
+- [ ] Template UI automation tersedia.
+- [ ] Dokumen arsitektur tersedia.
+- [ ] API documentation tersedia.
+- [ ] Test plan tersedia.
+- [ ] Test execution report tersedia.
+- [ ] Screenshot hasil run backend disiapkan.
+- [ ] Screenshot mobile app disiapkan.
+- [ ] Screenshot hasil test coverage disiapkan.

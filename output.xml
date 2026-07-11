@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.12.3 on win32)" generated="2026-07-10T19:56:35.910315" rpa="false" schemaversion="5">
+<suite id="s1" name="Web App Test" source="C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\testing\ui-automation\robot\web_app_test.robot">
+<test id="s1-t1" name="Demo E2E Layanan Kesehatan Kampus" line="15">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:56:36.198166" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:8081'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-07-10T19:56:36.197162" elapsed="1.679927"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-07-10T19:56:37.877089" elapsed="0.032858"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>0.5 seconds</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-07-10T19:56:37.909947" elapsed="0.000997"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n[Mahasiswa] Melakukan Login...</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-07-10T19:56:37.910944" elapsed="0.000568"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//input[@placeholder="Enter email address"]</arg>
+<arg>timeout=10</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-07-10T19:56:37.911512" elapsed="1.025654"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:56:38.937670" level="INFO">Typing text 'zanubadevintafanurelian@student.ac.id' into text field 'xpath=//input[@placeholder="Enter email address"]'.</msg>
+<arg>xpath=//input[@placeholder="Enter email address"]</arg>
+<arg>${STUDENT_EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:56:38.937670" elapsed="1.708801"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:56:40.646982" level="INFO">Typing text 'password123' into text field 'xpath=//input[@placeholder="Enter secure passcode"]'.</msg>
+<arg>xpath=//input[@placeholder="Enter secure passcode"]</arg>
+<arg>${STUDENT_PASS}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:56:40.646982" elapsed="1.664470"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:56:42.311452" level="INFO">Clicking element 'xpath=//*[text()="LOGIN"]/ancestor::*[@tabindex="0"]'.</msg>
+<arg>xpath=//*[text()="LOGIN"]/ancestor::*[@tabindex="0"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:56:42.311452" elapsed="1.102099"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>[Mahasiswa] Membuat Booking Baru di Poli Umum...</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-07-10T19:56:43.415547" elapsed="0.001518"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Welcome,</arg>
+<arg>timeout=10</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-07-10T19:56:43.418078" elapsed="3.343474"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:56:46.762568" level="INFO">Clicking element 'xpath=//*[text()="Poli Umum"]/ancestor::*[@tabindex="0"]'.</msg>
+<arg>xpath=//*[text()="Poli Umum"]/ancestor::*[@tabindex="0"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:56:46.762058" elapsed="1.100506"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//textarea[@placeholder="Deskripsikan keluhan Anda..."]</arg>
+<arg>timeout=10</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-07-10T19:56:47.862564" elapsed="1.028430"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:56:48.890994" level="INFO">Typing text 'Sakit kepala berlebih dan demam sejak kemarin malam.' into text field 'xpath=//textarea[@placeholder="Deskripsikan keluhan Anda..."]'.</msg>
+<arg>xpath=//textarea[@placeholder="Deskripsikan keluhan Anda..."]</arg>
+<arg>Sakit kepala berlebih dan demam sejak kemarin malam.</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:56:48.890994" elapsed="1.776699"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:56:50.667693" level="INFO">Clicking element 'xpath=//*[text()="Buat Booking Layanan"]/ancestor::*[@tabindex="0"]'.</msg>
+<arg>xpath=//*[text()="Buat Booking Layanan"]/ancestor::*[@tabindex="0"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:56:50.667693" elapsed="1.048366"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>[Mahasiswa] Memverifikasi Riwayat Booking berstatus MENUNGGU...</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-07-10T19:56:51.716059" elapsed="0.000000"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>LOG ID: #</arg>
+<arg>timeout=10</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-07-10T19:56:51.716059" elapsed="0.512292"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:56:53.239963" level="INFO">Current page contains text 'MENUNGGU'.</msg>
+<arg>MENUNGGU</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-07-10T19:56:52.228351" elapsed="1.011612"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:56:54.248959" level="INFO">Current page contains text 'Sakit kepala berlebih'.</msg>
+<arg>Sakit kepala berlebih</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-07-10T19:56:53.239963" elapsed="1.008996"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>[Admin] Melakukan Login...</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-07-10T19:56:54.248959" elapsed="0.000000"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:56:54.248959" level="INFO">Opening url 'http://localhost:8081'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-07-10T19:56:54.248959" elapsed="0.695835"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//input[@placeholder="Enter email address"]</arg>
+<arg>timeout=10</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-07-10T19:56:54.944794" elapsed="1.014328"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:56:55.960129" level="INFO">Typing text 'admin@umuka.ac.id' into text field 'xpath=//input[@placeholder="Enter email address"]'.</msg>
+<arg>xpath=//input[@placeholder="Enter email address"]</arg>
+<arg>${ADMIN_EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:56:55.959626" elapsed="1.639738"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:56:57.599364" level="INFO">Typing text 'admin123' into text field 'xpath=//input[@placeholder="Enter secure passcode"]'.</msg>
+<arg>xpath=//input[@placeholder="Enter secure passcode"]</arg>
+<arg>${ADMIN_PASS}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:56:57.599364" elapsed="1.599066"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:56:59.199447" level="INFO">Clicking element 'xpath=//*[text()="LOGIN"]/ancestor::*[@tabindex="0"]'.</msg>
+<arg>xpath=//*[text()="LOGIN"]/ancestor::*[@tabindex="0"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:56:59.198430" elapsed="1.060754"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>[Admin] Menyelesaikan Booking &amp; Mengisi Data Medis...</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-07-10T19:57:00.260711" elapsed="0.000000"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>MENUNGGU</arg>
+<arg>timeout=10</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-07-10T19:57:00.260711" elapsed="1.244216"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:01.505889" level="INFO">Clicking element 'xpath=//*[contains(text(), "Sakit kepala berlebih")]/ancestor::*[contains(., "SELESAIKAN BOOKING")][1]//*[text()="SELESAIKAN BOOKING"]/ancestor::*[@tabindex="0"]'.</msg>
+<arg>xpath=//*[contains(text(), "Sakit kepala berlebih")]/ancestor::*[contains(., "SELESAIKAN BOOKING")][1]//*[text()="SELESAIKAN BOOKING"]/ancestor::*[@tabindex="0"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:57:01.505889" elapsed="1.083326"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//input[@placeholder="Contoh: Flu, Demam, Infeksi Tenggorokan"]</arg>
+<arg>timeout=5</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-07-10T19:57:02.589735" elapsed="1.020079"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:03.609814" level="INFO">Typing text 'Migrain Ringan' into text field 'xpath=//input[@placeholder="Contoh: Flu, Demam, Infeksi Tenggorokan"]'.</msg>
+<arg>xpath=//input[@placeholder="Contoh: Flu, Demam, Infeksi Tenggorokan"]</arg>
+<arg>Migrain Ringan</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:57:03.609814" elapsed="1.793484"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:05.404310" level="INFO">Typing text 'Kurang istirahat dan terlalu lama menatap layar komputer.' into text field 'xpath=//textarea[@placeholder="Deskripsi tambahan tentang kondisi pasien"]'.</msg>
+<arg>xpath=//textarea[@placeholder="Deskripsi tambahan tentang kondisi pasien"]</arg>
+<arg>Kurang istirahat dan terlalu lama menatap layar komputer.</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:57:05.403298" elapsed="2.352510"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:07.756831" level="INFO">Typing text 'Ibuprofen 400mg, Vitamin B Kompleks' into text field 'xpath=//input[@placeholder="Contoh: Paracetamol 500mg, Amoxicillin"]'.</msg>
+<arg>xpath=//input[@placeholder="Contoh: Paracetamol 500mg, Amoxicillin"]</arg>
+<arg>Ibuprofen 400mg, Vitamin B Kompleks</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:57:07.756323" elapsed="1.994289"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:09.751120" level="INFO">Typing text '35000' into text field 'xpath=//input[@placeholder="Contoh: 50000"]'.</msg>
+<arg>xpath=//input[@placeholder="Contoh: 50000"]</arg>
+<arg>35000</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:57:09.751120" elapsed="1.646547"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:12.012457" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="admin_before_submit.png"&gt;&lt;img src="admin_before_submit.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>admin_before_submit.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T19:57:11.397667" elapsed="0.615819"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:12.013486" level="INFO">Executing JavaScript:
+var el = document.evaluate('//*[contains(text(),"KONFIRMASI")]', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue; if (el) { var btn = el.closest('[role="button"]') || el.parentElement; btn.click(); el.click(); }
+Without any arguments.</msg>
+<arg>var el = document.evaluate('//*[contains(text(),"KONFIRMASI")]', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue; if (el) { var btn = el.closest('[role="button"]') || el.parentElement; btn.click(); el.click(); }</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-07-10T19:57:12.013486" elapsed="0.528075"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-07-10T19:57:14.541999" level="INFO">Slept 2 seconds.</msg>
+<arg>2 seconds</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-07-10T19:57:12.541561" elapsed="2.000438"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:15.133089" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="admin_after_submit.png"&gt;&lt;img src="admin_after_submit.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>admin_after_submit.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-07-10T19:57:14.541999" elapsed="0.591090"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>[Mahasiswa] Memverifikasi Status Booking berubah menjadi SELESAI...</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-07-10T19:57:15.133089" elapsed="0.000000"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:15.134089" level="INFO">Opening url 'http://localhost:8081'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-07-10T19:57:15.133089" elapsed="0.698926"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//input[@placeholder="Enter email address"]</arg>
+<arg>timeout=10</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-07-10T19:57:15.832015" elapsed="1.014379"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:16.846394" level="INFO">Typing text 'zanubadevintafanurelian@student.ac.id' into text field 'xpath=//input[@placeholder="Enter email address"]'.</msg>
+<arg>xpath=//input[@placeholder="Enter email address"]</arg>
+<arg>${STUDENT_EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:57:16.846394" elapsed="1.691687"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:18.538081" level="INFO">Typing text 'password123' into text field 'xpath=//input[@placeholder="Enter secure passcode"]'.</msg>
+<arg>xpath=//input[@placeholder="Enter secure passcode"]</arg>
+<arg>${STUDENT_PASS}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:57:18.538081" elapsed="1.618466"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:20.156547" level="INFO">Clicking element 'xpath=//*[text()="LOGIN"]/ancestor::*[@tabindex="0"]'.</msg>
+<arg>xpath=//*[text()="LOGIN"]/ancestor::*[@tabindex="0"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:57:20.156547" elapsed="1.048153"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Welcome,</arg>
+<arg>timeout=10</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-07-10T19:57:21.205708" elapsed="1.231320"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:22.437028" level="INFO">Clicking element 'xpath=//*[text()="Riwayat Booking"]/ancestor::*[@tabindex="0"]'.</msg>
+<arg>xpath=//*[text()="Riwayat Booking"]/ancestor::*[@tabindex="0"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:57:22.437028" elapsed="1.074106"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>SELESAI</arg>
+<arg>timeout=10</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-07-10T19:57:23.511134" elapsed="0.511804"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:25.032572" level="INFO">Current page contains text 'Migrain Ringan'.</msg>
+<arg>Migrain Ringan</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-07-10T19:57:24.022938" elapsed="1.009634"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:26.042170" level="INFO">Current page contains text 'Ibuprofen 400mg'.</msg>
+<arg>Ibuprofen 400mg</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-07-10T19:57:25.032572" elapsed="1.009598"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>[Mahasiswa] Menghapus Riwayat Booking &amp; Notifikasi...</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-07-10T19:57:26.042170" elapsed="0.000000"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:26.583110" level="INFO">Current page contains element 'xpath=//*[@aria-label="Go back"]'.</msg>
+<arg>xpath=//*[@aria-label="Go back"]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-07-10T19:57:26.043300" elapsed="0.539810"/>
+</kw>
+<msg time="2026-07-10T19:57:26.583110" level="INFO">${back_btn_exists} = True</msg>
+<var>${back_btn_exists}</var>
+<arg>Page Should Contain Element</arg>
+<arg>xpath=//*[@aria-label="Go back"]</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-07-10T19:57:26.042170" elapsed="0.540940"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:26.583619" level="INFO">Clicking element 'xpath=//*[@aria-label="Go back"]'.</msg>
+<arg>xpath=//*[@aria-label="Go back"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:57:26.583619" elapsed="1.036825"/>
+</kw>
+<arg>${back_btn_exists}</arg>
+<arg>Click Element</arg>
+<arg>xpath=//*[@aria-label="Go back"]</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-07-10T19:57:26.583619" elapsed="1.036825"/>
+</kw>
+<kw name="Run Keyword Unless" owner="BuiltIn">
+<msg time="2026-07-10T19:57:27.621001" level="WARN">Keyword 'BuiltIn.Run Keyword Unless' is deprecated. </msg>
+<arg>${back_btn_exists}</arg>
+<arg>Go Back</arg>
+<doc>*DEPRECATED since RF 5.0. Use native IF/ELSE or `Run Keyword If` instead.*</doc>
+<status status="PASS" start="2026-07-10T19:57:27.621001" elapsed="0.001075"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>List Poli</arg>
+<arg>timeout=10</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-07-10T19:57:27.622076" elapsed="0.528546"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:28.150622" level="INFO">Clicking element 'xpath=//*[text()="Profile"]/ancestor::*[@tabindex="0"]'.</msg>
+<arg>xpath=//*[text()="Profile"]/ancestor::*[@tabindex="0"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:57:28.150622" elapsed="1.074278"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//*[text()="HAPUS SEMUA RIWAYAT"]/ancestor::*[@tabindex="0"]</arg>
+<arg>timeout=10</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-07-10T19:57:29.224900" elapsed="1.017449"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:30.243855" level="INFO">Clicking element 'xpath=//*[text()="HAPUS SEMUA RIWAYAT"]/ancestor::*[@tabindex="0"]'.</msg>
+<arg>xpath=//*[text()="HAPUS SEMUA RIWAYAT"]/ancestor::*[@tabindex="0"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:57:30.242851" elapsed="1.059973"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>[Mahasiswa] Memverifikasi Riwayat telah terhapus sepenuhnya...</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-07-10T19:57:31.302824" elapsed="0.000000"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:31.303838" level="INFO">Clicking element 'xpath=//*[text()="BACK TO DASHBOARD"]/ancestor::*[@tabindex="0"]'.</msg>
+<arg>xpath=//*[text()="BACK TO DASHBOARD"]/ancestor::*[@tabindex="0"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:57:31.303838" elapsed="1.058487"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>List Poli</arg>
+<arg>timeout=10</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-07-10T19:57:32.362325" elapsed="0.510205"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:32.872530" level="INFO">Clicking element 'xpath=//*[text()="Riwayat Booking"]/ancestor::*[@tabindex="0"]'.</msg>
+<arg>xpath=//*[text()="Riwayat Booking"]/ancestor::*[@tabindex="0"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-07-10T19:57:32.872530" elapsed="1.082000"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Belum ada riwayat booking</arg>
+<arg>timeout=10</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-07-10T19:57:33.954530" elapsed="0.509518"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-07-10T19:57:35.481944" level="INFO">Current page contains text 'Belum ada riwayat booking'.</msg>
+<arg>Belum ada riwayat booking</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-07-10T19:57:34.464048" elapsed="1.017896"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\nE2E Demo Uji Layanan Kesehatan Sukses 100%!\n</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-07-10T19:57:35.481944" elapsed="0.000000"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-10T19:57:35.481944" elapsed="2.638940"/>
+</kw>
+<doc>Demo pengujian menyeluruh dari pendaftaran poli, diagnosis admin, hingga penghapusan riwayat</doc>
+<status status="PASS" start="2026-07-10T19:56:36.195652" elapsed="61.925232"/>
+</test>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-07-10T19:57:38.123680" elapsed="0.000000"/>
+</kw>
+<doc>Robot Framework Test Suite: Campus Health Web App Automation (Selenium)</doc>
+<status status="PASS" start="2026-07-10T19:56:35.911320" elapsed="62.212360"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Web App Test" id="s1" pass="1" fail="0" skip="0">Web App Test</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-07-10T19:57:27.621001" level="WARN">Keyword 'BuiltIn.Run Keyword Unless' is deprecated. </msg>
+</errors>
+</robot>

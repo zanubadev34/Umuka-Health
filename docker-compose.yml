@@ -1,0 +1,90 @@
+version: "3.9"
+
+services:
+  activemq:
+    image: apache/activemq-classic:latest
+    container_name: campus-activemq
+    ports:
+      - "51613:61613" # STOMP port
+      - "8161:8161"   # Admin web console
+    environment:
+      - ACTIVEMQ_OPTS=-Djetty.host=0.0.0.0
+    restart: always
+
+  auth-service:
+    build: ./backend/auth-service
+    container_name: campus-auth-service
+    environment:
+      PORT: 4001
+      DATABASE_URL: postgresql://neondb_owner:npg_UG6SbR8VyajE@ep-sweet-pond-aoolujl1-pooler.c-2.ap-southeast-1.aws.neon.tech/neondb?sslmode=require
+      JWT_SECRET: campus-dev-secret
+    ports:
+      - "4001:4001"
+    restart: always
+
+  health-service:
+    build: ./backend/health-service
+    container_name: campus-health-service
+    environment:
+      PORT: 4002
+      DATABASE_URL: postgresql://neondb_owner:npg_UG6SbR8VyajE@ep-sweet-pond-aoolujl1-pooler.c-2.ap-southeast-1.aws.neon.tech/neondb?sslmode=require
+      JWT_SECRET: campus-dev-secret
+      ACTIVEMQ_URL: stomp://activemq:61613
+      BOOKING_QUEUE: booking.created
+    ports:
+      - "4002:4002"
+    depends_on:
+      - activemq
+    restart: always
+
+  notification-service:
+    build: ./backend/notification-service
+    container_name: campus-notification-service
+    environment:
+      PORT: 4003
+      DATABASE_URL: postgresql://neondb_owner:npg_UG6SbR8VyajE@ep-sweet-pond-aoolujl1-pooler.c-2.ap-southeast-1.aws.neon.tech/neondb?sslmode=require
+      JWT_SECRET: campus-dev-secret
+      ACTIVEMQ_URL: stomp://activemq:61613
+      BOOKING_QUEUE: booking.created
+    ports:
+      - "4003:4003"
+    depends_on:
+      - activemq
+    restart: always
+
+  api-gateway:
+    build: ./backend/api-gateway
+    container_name: campus-api-gateway
+    environment:
+      PORT: 4000
+      JWT_SECRET: campus-dev-secret
+      AUTH_SERVICE_URL: http://auth-service:4001
+      HEALTH_SERVICE_URL: http://health-service:4002
+      NOTIFICATION_SERVICE_URL: http://notification-service:4003
+    ports:
+      - "4000:4000"
+    depends_on:
+      - auth-service
+      - health-service
+      - notification-service
+    restart: always
+
+  mobile-app:
+    build: ./mobile-app
+    container_name: campus-mobile-app
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./mobile-app:/app
+      - /app/node_modules
+      - /app/.expo
+    environment:
+      # Ganti IP di bawah ini dengan IP lokal PC/Laptop Anda (misal: 192.168.1.5)
+      # agar Expo Go di HP fisik bisa scan QR dan terhubung ke Metro Bundler.
+      - REACT_NATIVE_PACKAGER_HOSTNAME=172.20.10.2
+      - EXPO_DEVTOOLS_LISTEN_ADDRESS=0.0.0.0
+    stdin_open: true
+    tty: true
+    depends_on:
+      - api-gateway
+

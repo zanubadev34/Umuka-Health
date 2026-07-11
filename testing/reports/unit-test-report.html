@@ -1,0 +1,632 @@
+<html><head><meta charset="utf-8"/><title>Campus Health - Unit Test Report</title><style type="text/css">:root {
+  --text-primary: #111;
+  --text-secondary: #4f4f4f;
+  --success: #006633;
+  --success-bright: #80ffbf;
+  --danger: #cc071e;
+  --danger-bright: #fbdfe0;
+  --warning: #995c00;
+  --warning-bright: #ffeea8;
+  --panel: #eee;
+  --border: #949494;
+  --disabled: #6b6b6b;
+}
+
+html,
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  margin: 0;
+  padding: 0;
+  color: var(--text-primary);
+}
+body {
+  padding: 2rem 1rem;
+}
+.jesthtml-content {
+  margin: 0 auto;
+  max-width: 70rem;
+}
+header {
+  display: flex;
+  align-items: center;
+}
+#title {
+  margin: 0;
+  flex-grow: 1;
+}
+#logo {
+  height: 4rem;
+}
+#timestamp {
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+#metadata-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.additional-information-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+}
+
+/** SUMMARY */
+#summary {
+  color: var(--text-primary);
+  display: flex;
+  font-family: monospace;
+  font-size: 1rem;
+}
+#summary > div {
+  margin-right: 0.5rem;
+  background: var(--panel);
+  padding: 1rem;
+  min-width: 15rem;
+}
+#summary > div:last-child {
+  margin-right: 0;
+}
+@media only screen and (max-width: 720px) {
+  #summary {
+    flex-direction: column;
+  }
+  #summary > div {
+    margin-right: 0;
+    margin-top: 1rem;
+  }
+  #summary > div:first-child {
+    margin-top: 0;
+  }
+}
+
+.summary-total {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+.summary-passed {
+  color: var(--success);
+  border-left: 0.4rem solid var(--success);
+  padding-left: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+.summary-failed,
+.summary-obsolete-snapshots {
+  color: var(--danger);
+  border-left: 0.4rem solid var(--danger);
+  padding-left: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+.summary-pending {
+  color: var(--warning);
+  border-left: 0.4rem solid var(--warning);
+  padding-left: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+.summary-empty {
+  color: var(--disabled);
+  border-left: 0.4rem solid var(--disabled);
+  margin-bottom: 0.15rem;
+}
+
+.test-result {
+  padding: 1rem;
+  margin-bottom: 0.25rem;
+}
+.test-result:last-child {
+  border: 0;
+}
+.test-result.passed {
+  background-color: var(--success-bright);
+  color: var(--success);
+}
+.test-result.failed {
+  background-color: var(--danger-bright);
+  color: var(--danger);
+}
+.test-result.pending {
+  background-color: var(--warning-bright);
+  color: var(--warning);
+}
+
+.test-info {
+  display: flex;
+  justify-content: space-between;
+}
+.test-suitename {
+  width: 20%;
+  text-align: left;
+  font-weight: bold;
+  word-break: break-word;
+}
+.test-title {
+  width: 40%;
+  text-align: left;
+  font-style: italic;
+}
+.test-status {
+  width: 20%;
+  text-align: right;
+}
+.test-duration {
+  width: 10%;
+  text-align: right;
+  font-size: 0.85rem;
+}
+
+.failureMessages {
+  padding: 0 1rem;
+  margin-top: 1rem;
+  border-top: 1px dashed var(--danger);
+}
+.failureMessages.suiteFailure {
+  border-top: none;
+}
+.failureMsg {
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+
+.suite-container {
+  margin-bottom: 1rem;
+}
+.suite-info {
+  padding: 1rem;
+  background-color: var(--panel);
+  color: var(--text-secondary);
+  border: 0.15rem solid;
+  border-color: var(--panel);
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+.suite-info:hover {
+  border-color: var(--border);
+  cursor: pointer;
+}
+.suite-info .suite-path {
+  word-break: break-all;
+  flex-grow: 1;
+  font-family: monospace;
+  font-size: 1rem;
+}
+.suite-info .suite-time {
+  margin-left: 1rem;
+  padding: 0.2rem 0.3rem;
+  font-size: 0.85rem;
+}
+.suite-info .suite-time.warn {
+  background-color: var(--danger);
+  color: #fff;
+}
+.suite-info:before {
+  content: "\2303";
+  display: inline-block;
+  margin-right: 1rem;
+  transform: rotate(180deg) translateY(0.15rem);
+}
+.suite-container[open] .suite-info:before {
+  transform: rotate(0deg) translateY(0.15rem);
+}
+
+/* CONSOLE LOGS */
+.suite-consolelog {
+  margin-bottom: 0.25rem;
+  padding: 1rem;
+  background-color: var(--panel);
+}
+.suite-consolelog-header {
+  font-weight: bold;
+}
+.suite-consolelog-item {
+  padding: 0.5rem;
+}
+.suite-consolelog-item pre {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+.suite-consolelog-item-origin {
+  color: var(--text-secondary);
+  font-weight: bold;
+}
+.suite-consolelog-item-message {
+  color: var(--text-primary);
+  font-size: 1rem;
+  padding: 0 0.5rem;
+}
+
+/* OBSOLETE SNAPSHOTS */
+.suite-obsolete-snapshots {
+  margin-bottom: 0.25rem;
+  padding: 1rem;
+  background-color: var(--danger-bright);
+  color: var(--danger);
+}
+.suite-obsolete-snapshots-header {
+  font-weight: bold;
+}
+.suite-obsolete-snapshots-item {
+  padding: 0.5rem;
+}
+.suite-obsolete-snapshots-item pre {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+.suite-obsolete-snapshots-item-message {
+  color: var(--text-primary);
+  font-size: 1rem;
+  padding: 0 0.5rem;
+}
+</style></head><body><main class="jesthtml-content"><header><h1 id="title">Campus Health - Unit Test Report</h1></header><section id="metadata-container"><div id="timestamp">Started: 2026-07-10 19:22:12</div><div id="summary"><div id="suite-summary"><div class="summary-total">Suites (4)</div><div class="summary-passed ">4 passed</div><div class="summary-failed  summary-empty">0 failed</div><div class="summary-pending  summary-empty">0 pending</div></div><div id="test-summary"><div class="summary-total">Tests (70)</div><div class="summary-passed ">70 passed</div><div class="summary-failed  summary-empty">0 failed</div><div class="summary-pending  summary-empty">0 pending</div></div></div></section><details id="suite-1" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\testing\unit\notification-service.test.ts</div><div class="suite-time">3.52s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">notification-service</div><div class="test-title">menampilkan notifikasi berdasarkan user</div><div class="test-status">passed</div><div class="test-duration">0.03s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">notification-service</div><div class="test-title">menandai notifikasi sebagai dibaca</div><div class="test-status">passed</div><div class="test-duration">0.009s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">notification-service</div><div class="test-title">menghapus semua notifikasi berdasarkan user</div><div class="test-status">passed</div><div class="test-duration">0.006s</div></div></div></div></details><details id="suite-2" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\testing\unit\health-service.test.ts</div><div class="suite-time">3.791s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">GET /health mengembalikan status health-service ok</div><div class="test-status">passed</div><div class="test-duration">0.023s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">GET daftar layanan berhasil</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">GET detail layanan berdasarkan id berhasil</div><div class="test-status">passed</div><div class="test-duration">0.004s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">GET detail layanan gagal jika id tidak ditemukan</div><div class="test-status">passed</div><div class="test-duration">0.004s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">create booking berhasil</div><div class="test-status">passed</div><div class="test-duration">0.016s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">create booking gagal jika userId kosong (tidak terautentikasi)</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">create booking gagal jika serviceId kosong</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">create booking gagal jika bookingDate kosong</div><div class="test-status">passed</div><div class="test-duration">0.004s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">create booking gagal jika body kosong</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">create booking tetap berhasil jika complaint kosong (optional)</div><div class="test-status">passed</div><div class="test-duration">0.004s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">get booking history berdasarkan userId berhasil</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">get booking history mengembalikan array kosong jika user belum punya booking</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">get booking history gagal jika userId tidak valid (intip user lain)</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">update status berhasil oleh admin</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">update status gagal jika booking id tidak ditemukan</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">update status gagal jika status kosong</div><div class="test-status">passed</div><div class="test-duration">0.004s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">update status gagal jika status tidak valid</div><div class="test-status">passed</div><div class="test-duration">0.004s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">update status gagal jika role bukan admin</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">jika publish event gagal, server tetap mengembalikan response yang aman (201)</div><div class="test-status">passed</div><div class="test-duration">0.019s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">DELETE /bookings/user/:userId berhasil menghapus milik sendiri</div><div class="test-status">passed</div><div class="test-duration">0.004s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">DELETE /bookings/user/:userId gagal menghapus milik orang lain oleh student</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">DELETE /bookings/user/:userId berhasil menghapus milik siapa saja oleh admin</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">GET /bookings/all berhasil jika diakses oleh admin</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">GET /bookings/all gagal jika diakses oleh non-admin</div><div class="test-status">passed</div><div class="test-duration">0.004s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">PUT /bookings/:id/complete berhasil menyelesaikan booking oleh admin</div><div class="test-status">passed</div><div class="test-duration">0.015s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">PUT /bookings/:id/complete gagal jika data input tidak lengkap oleh admin</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">PUT /bookings/:id/complete gagal jika booking id tidak ditemukan</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Health Service Unit Tests</div><div class="test-title">PUT /bookings/:id/complete gagal jika diakses oleh non-admin</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div></div><div class="suite-consolelog"><div class="suite-consolelog-header">Console Log</div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\health-service\src\app.ts:74:17
+    at Generator.throw (&lt;anonymous&gt;)
+    at rejected (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\health-service\src\app.ts:6:65)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">[Health Service] Gagal mempublikasikan event notifikasi: Error: RabbitMQ connection lost
+    at MockEventPublisher.&lt;anonymous&gt; (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\testing\unit\health-service.test.ts:87:13)
+    at Generator.next (&lt;anonymous&gt;)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\testing\unit\health-service.test.ts:8:71
+    at new Promise (&lt;anonymous&gt;)
+    at Object.&lt;anonymous&gt;.__awaiter (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\testing\unit\health-service.test.ts:4:12)
+    at MockEventPublisher.publishBookingCreated (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\testing\unit\health-service.test.ts:104:16)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\health-service\src\app.ts:65:25
+    at Generator.next (&lt;anonymous&gt;)
+    at fulfilled (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\health-service\src\app.ts:5:58)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre></div></div></details><details id="suite-3" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\testing\unit\api-gateway.test.ts</div><div class="suite-time">3.839s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">API Gateway Unit Coverage Tests</div><div class="test-title">GET /health mengembalikan status ok dari gateway</div><div class="test-status">passed</div><div class="test-duration">0.031s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">API Gateway Unit Coverage Tests</div><div class="test-title">Akses rute terproteksi tanpa Authorization header harus ditolak (401)</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">API Gateway Unit Coverage Tests</div><div class="test-title">Akses rute terproteksi dengan format token salah harus ditolak (401)</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">API Gateway Unit Coverage Tests</div><div class="test-title">Akses rute terproteksi dengan token tidak valid harus ditolak (401)</div><div class="test-status">passed</div><div class="test-duration">0.004s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">API Gateway Unit Coverage Tests</div><div class="test-title">Akses rute terproteksi dengan token valid lolos middleware (akan mencoba mem-proxy)</div><div class="test-status">passed</div><div class="test-duration">0.022s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">API Gateway Unit Coverage Tests</div><div class="test-title">Akses rute yang tidak terdaftar harus mengembalikan status 404</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div></div><div class="suite-consolelog"><div class="suite-consolelog-header">Console Log</div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\src\index.ts:22:11
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at logger (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\morgan\index.js:170:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at cors (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:188:7)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:224:17
+    at originCallback (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:214:15)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at expressInit (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\middleware\init.js:40:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at query (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\middleware\query.js:45:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at router.handle (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:175:3)
+    at app.handle (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\application.js:181:10)
+    at Server.app (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\express.js:39:9)
+    at Server.emit (node:events:508:28)
+    at parserOnIncoming (node:_http_server:1212:12)
+    at HTTPParser.parserOnHeadersComplete (node:_http_common:123:17)</pre><pre class="suite-consolelog-item-message">[API Gateway] GET /health</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\src\index.ts:22:11
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at logger (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\morgan\index.js:170:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at cors (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:188:7)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:224:17
+    at originCallback (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:214:15)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at expressInit (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\middleware\init.js:40:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at query (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\middleware\query.js:45:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at router.handle (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:175:3)
+    at app.handle (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\application.js:181:10)
+    at Server.app (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\express.js:39:9)
+    at Server.emit (node:events:508:28)
+    at parserOnIncoming (node:_http_server:1212:12)
+    at HTTPParser.parserOnHeadersComplete (node:_http_common:123:17)</pre><pre class="suite-consolelog-item-message">[API Gateway] GET /api/bookings</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\src\index.ts:22:11
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at logger (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\morgan\index.js:170:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at cors (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:188:7)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:224:17
+    at originCallback (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:214:15)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at expressInit (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\middleware\init.js:40:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at query (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\middleware\query.js:45:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at router.handle (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:175:3)
+    at app.handle (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\application.js:181:10)
+    at Server.app (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\express.js:39:9)
+    at Server.emit (node:events:508:28)
+    at parserOnIncoming (node:_http_server:1212:12)
+    at HTTPParser.parserOnHeadersComplete (node:_http_common:123:17)</pre><pre class="suite-consolelog-item-message">[API Gateway] GET /api/bookings</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\src\index.ts:22:11
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at logger (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\morgan\index.js:170:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at cors (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:188:7)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:224:17
+    at originCallback (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:214:15)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at expressInit (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\middleware\init.js:40:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at query (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\middleware\query.js:45:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at router.handle (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:175:3)
+    at app.handle (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\application.js:181:10)
+    at Server.app (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\express.js:39:9)
+    at Server.emit (node:events:508:28)
+    at parserOnIncoming (node:_http_server:1212:12)
+    at HTTPParser.parserOnHeadersComplete (node:_http_common:123:17)</pre><pre class="suite-consolelog-item-message">[API Gateway] GET /api/bookings</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\src\index.ts:22:11
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at logger (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\morgan\index.js:170:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at cors (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:188:7)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:224:17
+    at originCallback (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:214:15)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at expressInit (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\middleware\init.js:40:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at query (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\middleware\query.js:45:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at router.handle (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:175:3)
+    at app.handle (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\application.js:181:10)
+    at Server.app (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\express.js:39:9)
+    at Server.emit (node:events:508:28)
+    at parserOnIncoming (node:_http_server:1212:12)
+    at HTTPParser.parserOnHeadersComplete (node:_http_common:123:17)</pre><pre class="suite-consolelog-item-message">[API Gateway] GET /api/bookings</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\src\index.ts:22:11
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at logger (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\morgan\index.js:170:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at cors (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:188:7)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:224:17
+    at originCallback (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:214:15)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at expressInit (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\middleware\init.js:40:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at query (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\middleware\query.js:45:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:280:10)
+    at router.handle (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\router\index.js:175:3)
+    at app.handle (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\application.js:181:10)
+    at Server.app (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\api-gateway\node_modules\express\lib\express.js:39:9)
+    at Server.emit (node:events:508:28)
+    at parserOnIncoming (node:_http_server:1212:12)
+    at HTTPParser.parserOnHeadersComplete (node:_http_common:123:17)</pre><pre class="suite-consolelog-item-message">[API Gateway] GET /api/non-existent-route-random</pre></div></div></details><details id="suite-4" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\testing\unit\auth-service.test.ts</div><div class="suite-time">4.811s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; POST /auth/register</div><div class="test-title">register berhasil dengan data normal</div><div class="test-status">passed</div><div class="test-duration">0.106s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; POST /auth/register</div><div class="test-title">register gagal jika name kosong</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; POST /auth/register</div><div class="test-title">register gagal jika email kosong</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; POST /auth/register</div><div class="test-title">register gagal jika password kosong</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; POST /auth/register</div><div class="test-title">register gagal jika email sudah terdaftar</div><div class="test-status">passed</div><div class="test-duration">0.064s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; POST /auth/register</div><div class="test-title">register berhasil dengan data KTM lengkap</div><div class="test-status">passed</div><div class="test-duration">0.061s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; POST /auth/register</div><div class="test-title">register gagal jika university bukan Universitas Muhammadiyah Karanganyar / UMUKA</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; POST /auth/register</div><div class="test-title">register gagal jika password kurang dari 6 karakter</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; POST /auth/register</div><div class="test-title">register gagal jika role bukan student atau admin</div><div class="test-status">passed</div><div class="test-duration">0.004s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; POST /auth/login</div><div class="test-title">login berhasil</div><div class="test-status">passed</div><div class="test-duration">0.117s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; POST /auth/login</div><div class="test-title">login gagal jika email tidak ditemukan</div><div class="test-status">passed</div><div class="test-duration">0.059s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; POST /auth/login</div><div class="test-title">login gagal jika password salah</div><div class="test-status">passed</div><div class="test-duration">0.127s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; POST /auth/login</div><div class="test-title">login gagal jika email kosong</div><div class="test-status">passed</div><div class="test-duration">0.059s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; POST /auth/login</div><div class="test-title">login gagal jika password kosong</div><div class="test-status">passed</div><div class="test-duration">0.057s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; POST /auth/login</div><div class="test-title">login gagal jika body kosong</div><div class="test-status">passed</div><div class="test-duration">0.062s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; GET /auth/profile</div><div class="test-title">profile berhasil dengan token valid</div><div class="test-status">passed</div><div class="test-duration">0.065s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; GET /auth/profile</div><div class="test-title">profile gagal jika token tidak dikirim</div><div class="test-status">passed</div><div class="test-duration">0.061s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; GET /auth/profile</div><div class="test-title">profile gagal jika token invalid</div><div class="test-status">passed</div><div class="test-duration">0.059s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; GET /auth/profile</div><div class="test-title">profile gagal jika format Authorization salah</div><div class="test-status">passed</div><div class="test-duration">0.058s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; GET /auth/profile</div><div class="test-title">profile gagal jika token expired atau malformed</div><div class="test-status">passed</div><div class="test-duration">0.059s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; POST /auth/scan-ktm</div><div class="test-title">scan KTM gagal jika file tidak dikirim</div><div class="test-status">passed</div><div class="test-duration">0.014s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; POST /auth/scan-ktm</div><div class="test-title">scan KTM gagal jika OCR tidak membaca UMUKA</div><div class="test-status">passed</div><div class="test-duration">0.008s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; POST /auth/scan-ktm</div><div class="test-title">scan KTM berhasil jika OCR membaca teks KTM UMUKA valid</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; ktmParser.ts helpers and scenarios</div><div class="test-title">normalizeText: membersihkan spasi ganda</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; ktmParser.ts helpers and scenarios</div><div class="test-title">isUmukaStudent: berhasil mendeteksi variasi penulisan</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; ktmParser.ts helpers and scenarios</div><div class="test-title">extractNim: berhasil mengambil NIM</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; ktmParser.ts helpers and scenarios</div><div class="test-title">extractName: berhasil mengambil Nama</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; ktmParser.ts helpers and scenarios</div><div class="test-title">extractTtl: berhasil mengambil tempat tanggal lahir</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; ktmParser.ts helpers and scenarios</div><div class="test-title">extractStudyProgram: berhasil mengambil prodi</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; ktmParser.ts helpers and scenarios</div><div class="test-title">extractFaculty: berhasil mengambil fakultas</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; ktmParser.ts helpers and scenarios</div><div class="test-title">extractUniversity: berhasil mengambil universitas</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; ktmParser.ts helpers and scenarios</div><div class="test-title">parseKTM: tetap aman jika teks kosong atau sebagian field tidak ditemukan</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Auth Service Unit Tests &amp; Parser Tests &gt; ktmParser.ts helpers and scenarios</div><div class="test-title">parseKTM: berhasil memisahkan kota dan tanggal lahir dari TTL</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div></div><div class="suite-consolelog"><div class="suite-consolelog-header">Console Log</div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:31:15
+    at Generator.next (&lt;anonymous&gt;)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:8:71
+    at new Promise (&lt;anonymous&gt;)
+    at Object.&lt;anonymous&gt;.__awaiter (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:4:12)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:29:82
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\route.js:149:13)
+    at multerMiddleware (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\multer\lib\make-middleware.js:18:41)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\layer.js:95:5)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:280:10)
+    at jsonParser (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\body-parser\lib\types\json.js:122:7)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:280:10)
+    at cors (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\cors\lib\index.js:188:7)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\cors\lib\index.js:224:17
+    at originCallback (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\cors\lib\index.js:214:15)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:280:10)
+    at expressInit (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\middleware\init.js:40:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:280:10)
+    at query (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\middleware\query.js:45:5)
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:280:10)
+    at router.handle (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\index.js:175:3)
+    at app.handle (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\application.js:181:10)
+    at Server.app (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\express.js:39:9)
+    at Server.emit (node:events:508:28)
+    at parserOnIncoming (node:_http_server:1212:12)
+    at HTTPParser.parserOnHeadersComplete (node:_http_common:123:17)</pre><pre class="suite-consolelog-item-message">[Auth Service] scan KTM file received: undefined</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:31:15
+    at Generator.next (&lt;anonymous&gt;)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:8:71
+    at new Promise (&lt;anonymous&gt;)
+    at Object.&lt;anonymous&gt;.__awaiter (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:4:12)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:29:82
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\route.js:149:13)
+    at done (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\multer\lib\make-middleware.js:70:7)
+    at indicateDone (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\multer\lib\make-middleware.js:74:68)
+    at Multipart.&lt;anonymous&gt; (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\multer\lib\make-middleware.js:258:7)
+    at Multipart.emit (node:events:508:28)
+    at emitCloseNT (node:internal/streams/destroy:148:10)
+    at processTicksAndRejections (node:internal/process/task_queues:88:21)</pre><pre class="suite-consolelog-item-message">[Auth Service] scan KTM file received: ktm_uns.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:53:15
+    at Generator.next (&lt;anonymous&gt;)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:8:71
+    at new Promise (&lt;anonymous&gt;)
+    at Object.&lt;anonymous&gt;.__awaiter (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:4:12)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:29:82
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\route.js:149:13)
+    at done (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\multer\lib\make-middleware.js:70:7)
+    at indicateDone (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\multer\lib\make-middleware.js:74:68)
+    at Multipart.&lt;anonymous&gt; (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\multer\lib\make-middleware.js:258:7)
+    at Multipart.emit (node:events:508:28)
+    at emitCloseNT (node:internal/streams/destroy:148:10)
+    at processTicksAndRejections (node:internal/process/task_queues:88:21)</pre><pre class="suite-consolelog-item-message">[Auth Service] OCR rawText: KARTU MAHASISWA UNIVERSITAS SEBELAS MARET (UNS). NAMA: Budi.</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:31:15
+    at Generator.next (&lt;anonymous&gt;)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:8:71
+    at new Promise (&lt;anonymous&gt;)
+    at Object.&lt;anonymous&gt;.__awaiter (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:4:12)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:29:82
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\route.js:149:13)
+    at done (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\multer\lib\make-middleware.js:70:7)
+    at indicateDone (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\multer\lib\make-middleware.js:74:68)
+    at Multipart.&lt;anonymous&gt; (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\multer\lib\make-middleware.js:258:7)
+    at Multipart.emit (node:events:508:28)
+    at emitCloseNT (node:internal/streams/destroy:148:10)
+    at processTicksAndRejections (node:internal/process/task_queues:88:21)</pre><pre class="suite-consolelog-item-message">[Auth Service] scan KTM file received: ktm_umuka.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:53:15
+    at Generator.next (&lt;anonymous&gt;)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:8:71
+    at new Promise (&lt;anonymous&gt;)
+    at Object.&lt;anonymous&gt;.__awaiter (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:4:12)
+    at C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\src\app.ts:29:82
+    at Layer.handle [as handle_request] (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\express\lib\router\route.js:149:13)
+    at done (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\multer\lib\make-middleware.js:70:7)
+    at indicateDone (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\multer\lib\make-middleware.js:74:68)
+    at Multipart.&lt;anonymous&gt; (C:\Users\zanub\Downloads\campus-health-microservices-app\campus-health-microservices-app\backend\auth-service\node_modules\multer\lib\make-middleware.js:258:7)
+    at Multipart.emit (node:events:508:28)
+    at emitCloseNT (node:internal/streams/destroy:148:10)
+    at processTicksAndRejections (node:internal/process/task_queues:88:21)</pre><pre class="suite-consolelog-item-message">[Auth Service] OCR rawText: KARTU TANDA MAHASISWA UNIVERSITAS MUHAMMADIYAH KARANGANYAR (UMUKA). NIM: 20261002. NAMA: Citra. TTL: Karanganyar, 12 Januari 2003.</pre></div></div></details></main></body></html>

@@ -1,0 +1,10 @@
+{
+  "reporter": "mochawesome",
+  "reporter-options": [
+    "reportDir=../../reports",
+    "reportFilename=appium-ui-test-report",
+    "html=true",
+    "json=false",
+    "overwrite=true"
+  ]
+}
